@@ -2,9 +2,9 @@ package com.pluralsight;
 
 // Truck.java
 public class Truck implements Vehicle, TruckVehicle {
-    private String make;
-    private String model;
-    private int year;
+    private final String make;
+    private final String model;
+    private final int year;
     private double cargoCapacity;
     private String transmissionType;
 
