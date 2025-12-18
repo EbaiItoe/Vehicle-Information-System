@@ -2,9 +2,9 @@ package com.pluralsight;
 
 // Motorcycle.java
 public class Motorcycle implements Vehicle, MotorVehicle {
-    private String make;
-    private String model;
-    private int year;
+    private final String make;
+    private final String model;
+    private final int year;
     private int numberOfWheels;
     private String motorcycleType;
 

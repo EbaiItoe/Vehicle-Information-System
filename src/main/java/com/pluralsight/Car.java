@@ -2,9 +2,9 @@ package com.pluralsight;
 
 // Car.java
 public class Car implements Vehicle, CarVehicle {
-    private String make;
-    private String model;
-    private int year;
+    private final String make;
+    private final String model;
+    private final int year;
     private int numberOfDoors;
     private String fuelType;
 

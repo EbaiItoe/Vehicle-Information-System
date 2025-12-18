@@ -4,34 +4,74 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        try (Scanner scanner = new Scanner(System.in)) {
+            // --- Car input ---
+            System.out.print("Enter car make: ");
+            String carMake = scanner.nextLine();
+            System.out.print("Enter car model: ");
+            String carModel = scanner.nextLine();
+            System.out.print("Enter car year: ");
+            int carYear = scanner.nextInt();
+            System.out.print("Enter number of doors: ");
+            int doors = scanner.nextInt();
+            scanner.nextLine(); // consume newline
+            System.out.print("Enter fuel type: ");
+            String fuelType = scanner.nextLine();
 
-        try {
-            // Create Car
-            Car car = new Car("Toyota", "Camry", 2020);
-            car.setNumberOfDoors(4);
-            car.setFuelType("Petrol");
+            Car car = new Car(carMake, carModel, carYear);
+            car.setNumberOfDoors(doors);
+            car.setFuelType(fuelType);
 
-            // Create Motorcycle
-            Motorcycle moto = new Motorcycle("Honda", "CBR600", 2019);
-            moto.setNumberOfWheels(2);
-            moto.setMotorcycleType("Sport");
+            // --- Motorcycle input ---
+            System.out.print("\nEnter motorcycle make: ");
+            String motoMake = scanner.nextLine();
+            System.out.print("Enter motorcycle model: ");
+            String motoModel = scanner.nextLine();
+            System.out.print("Enter motorcycle year: ");
+            int motoYear = scanner.nextInt();
+            System.out.print("Enter number of wheels: ");
+            int wheels = scanner.nextInt();
+            scanner.nextLine();
+            System.out.print("Enter motorcycle type: ");
+            String motoType = scanner.nextLine();
 
-            // Create Truck
-            Truck truck = new Truck("Volvo", "FH16", 2021);
-            truck.setCargoCapacity(18.5);
-            truck.setTransmissionType("Automatic");
+            Motorcycle moto = new Motorcycle(motoMake, motoModel, motoYear);
+            moto.setNumberOfWheels(wheels);
+            moto.setMotorcycleType(motoType);
 
-            // Display details
+            // --- Truck input ---
+            System.out.print("\nEnter truck make: ");
+            String truckMake = scanner.nextLine();
+            System.out.print("Enter truck model: ");
+            String truckModel = scanner.nextLine();
+            System.out.print("Enter truck year: ");
+            int truckYear = scanner.nextInt();
+            System.out.print("Enter cargo capacity (tons): ");
+            double capacity = scanner.nextDouble();
+            scanner.nextLine();
+            System.out.print("Enter transmission type: ");
+            String transmission = scanner.nextLine();
+
+            Truck truck = new Truck(truckMake, truckModel, truckYear);
+            truck.setCargoCapacity(capacity);
+            truck.setTransmissionType(transmission);
+
+            // --- Display details ---
             System.out.println("\n--- Vehicle Information ---");
             car.displayDetails();
             moto.displayDetails();
             truck.displayDetails();
 
-        } catch (Exception e) {
-            System.out.println("Error occurred: " + e.getMessage());
-        } finally {
-            scanner.close();
+            // --- Explicit getters ---
+            System.out.println("\n--- Using Getter Methods ---");
+            System.out.println("Car: " + car.getMake() + " " + car.getModel() + " (" + car.getYear() +
+                    "), " + car.getNumberOfDoors() + " doors, Fuel: " + car.getFuelType());
+
+            System.out.println("Motorcycle: " + moto.getMake() + " " + moto.getModel() + " (" + moto.getYear() +
+                    "), " + moto.getNumberOfWheels() + " wheels, Type: " + moto.getMotorcycleType());
+
+            System.out.println("Truck: " + truck.getMake() + " " + truck.getModel() + " (" + truck.getYear() +
+                    "), Cargo Capacity: " + truck.getCargoCapacity() + " tons, Transmission: " + truck.getTransmissionType());
         }
     }
 }
